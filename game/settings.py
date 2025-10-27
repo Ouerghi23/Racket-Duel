@@ -14,6 +14,8 @@ SECRET_KEY = 'django-insecure-&7kzjrgb797emhh+%&931^#hw*dx_it+fdqx)oxx9d8o)-3v0#
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
+ASGI_APPLICATION = 'game.asgi.application'  # ← IMPORTANT: 'game' et non 'myproject'
+WSGI_APPLICATION = 'game.wsgi.application'
 
 ALLOWED_HOSTS = []
 
@@ -23,6 +25,8 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     'jazzmin',  # DOIT ÊTRE EN PREMIER POUR PERSONNALISER L'ADMIN
     'channels',
+    'daphne',  # Ajouter AVANT django.contrib
+
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -34,6 +38,19 @@ INSTALLED_APPS = [
 ]
 
 # ===========================
+# CHANNELS
+# ===========================
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels_redis.core.RedisChannelLayer',
+        'CONFIG': {
+            "hosts": [('127.0.0.1', 6379)],
+        },
+    },
+}
+
+
+# ===========================
 # CONFIGURATION JAZZMIN
 # ===========================
 JAZZMIN_SETTINGS = {
@@ -42,15 +59,12 @@ JAZZMIN_SETTINGS = {
     "site_brand": "Mon Jeu Multi-joueurs",
     "welcome_sign": "Bienvenue dans l'administration du jeu",
     "copyright": "Mon Jeu © 2025",
-
     "show_sidebar": True,
     "navigation_expanded": True,
-
     "icons": {
         "auth": "fas fa-users-cog",
         "auth.user": "fas fa-user",
         "auth.Group": "fas fa-users",
-
         "jeux.Player": "fas fa-gamepad",
         "jeux.GameSession": "fas fa-play-circle",
         "jeux.Score": "fas fa-trophy",
@@ -60,10 +74,10 @@ JAZZMIN_SETTINGS = {
 
 JAZZMIN_UI_TWEAKS = {
     "navbar": "navbar-dark",
-    "brand_colour": "navbar-primary",  # Couleur bleue professionnelle
+    "brand_colour": "navbar-primary",
     "accent": "accent-primary",
     "sidebar": "sidebar-dark-primary",
-    "theme": "flatly",  # Thème moderne
+    "theme": "flatly",
 }
 
 # ===========================
@@ -100,6 +114,7 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'game.wsgi.application'
+ASGI_APPLICATION = 'game.asgi.application'  # Nécessaire pour Channels
 
 # ===========================
 # DATABASE

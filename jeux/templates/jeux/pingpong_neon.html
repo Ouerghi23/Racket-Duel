@@ -149,7 +149,7 @@
   <div class="container">
     <div class="game-card">
       <div style="position:relative;">
-        <div class="hud">Session: {{ session_id }} — Press SPACE to serve</div>
+  <div class="hud">Session: {{ session.session_id }} — {{ user.username }} {{ player.avatar }}</div>
         <canvas id="gameCanvas" width="900" height="520"></canvas>
       </div>
 
@@ -184,7 +184,9 @@
 
 <script>
 (() => {
-  const sessionId = "{{ session_id }}";
+ const sessionId = "{{ session.session_id }}";
+  const username = "{{ user.username }}";
+  const avatar = "{{ player.avatar }}";
   const loc = window.location;
   const wsProtocol = (loc.protocol === "https:") ? "wss" : "ws";
   const wsUrl = `${wsProtocol}://${loc.host}/ws/game/${sessionId}/`;
